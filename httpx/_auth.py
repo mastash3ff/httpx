@@ -173,6 +173,17 @@ class NetRCAuth(Auth):
 
 
 class DigestAuth(Auth):
+    """
+    Allows the 'auth' argument to be passed as a (username, password) pair,
+    and uses HTTP Digest authentication (RFC 7617).
+
+    Handles the challenge-response handshake automatically: sends an
+    unauthenticated request, parses the ``WWW-Authenticate: Digest ...``
+    header returned by the server, and retries with the computed
+    ``Authorization`` header.  Supports the MD5, SHA, SHA-256, and SHA-512
+    algorithm families, including ``-SESS`` variants.
+    """
+
     _ALGORITHM_TO_HASH_FUNCTION: dict[str, typing.Callable[[bytes], _Hash]] = {
         "MD5": hashlib.md5,
         "MD5-SESS": hashlib.md5,
