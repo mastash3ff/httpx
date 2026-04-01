@@ -25,6 +25,22 @@ def create_ssl_context(
     cert: CertTypes | None = None,
     trust_env: bool = True,
 ) -> ssl.SSLContext:
+    """
+    Create and return an `ssl.SSLContext` for the given verification settings.
+
+    **Parameters:**
+
+    * **verify** - Either `True` to use the default CA bundle (via `certifi`),
+        `False` to disable certificate verification, or an existing
+        `ssl.SSLContext` to use directly.
+    * **cert** - *(deprecated)* An SSL certificate used by the requested host
+        to authenticate the client. Use `verify=<ssl_context>` with
+        `.load_cert_chain()` instead.
+    * **trust_env** - If `True`, honour the `SSL_CERT_FILE` and `SSL_CERT_DIR`
+        environment variables when `verify=True`.
+
+    **Returns:** An `ssl.SSLContext` instance.
+    """
     import ssl
     import warnings
 
@@ -199,6 +215,20 @@ class Limits:
 
 
 class Proxy:
+    """
+    Configuration for HTTP or SOCKS proxies.
+
+    **Parameters:**
+
+    * **url** - The URL for the proxy to connect through. Must use one
+        of the schemes `http`, `https`, `socks5`, or `socks5h`.
+    * **ssl_context** - An optional `ssl.SSLContext` for the connection
+        between the client and the proxy (not the final destination).
+    * **auth** - A *(username, password)* tuple for proxy authentication.
+        Alternatively, credentials may be included in the proxy URL.
+    * **headers** - HTTP headers to include on requests to the proxy.
+    """
+
     def __init__(
         self,
         url: URL | str,

@@ -173,6 +173,11 @@ class NetRCAuth(Auth):
 
 
 class DigestAuth(Auth):
+    """
+    Allows the 'auth' argument to be passed as a (username, password) pair,
+    and uses HTTP Digest authentication (RFC 7616 / RFC 2617).
+    """
+
     _ALGORITHM_TO_HASH_FUNCTION: dict[str, typing.Callable[[bytes], _Hash]] = {
         "MD5": hashlib.md5,
         "MD5-SESS": hashlib.md5,

@@ -13,6 +13,25 @@ __all__ = ["MockTransport"]
 
 
 class MockTransport(AsyncBaseTransport, BaseTransport):
+    """
+    A transport that sends every request through a user-provided handler
+    function. Useful for testing without making real network requests.
+
+    The handler receives a `Request` and must return a `Response`.
+    It may be either a sync function (for use with `Client`) or an async
+    function (for use with `AsyncClient`).
+
+    **Usage:**
+
+    ```python
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, text="Hello!")
+
+    transport = httpx.MockTransport(handler)
+    client = httpx.Client(transport=transport)
+    ```
+    """
+
     def __init__(self, handler: SyncHandler | AsyncHandler) -> None:
         self.handler = handler
 

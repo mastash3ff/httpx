@@ -12,6 +12,13 @@ __all__ = ["AsyncBaseTransport", "BaseTransport"]
 
 
 class BaseTransport:
+    """
+    Base class for synchronous HTTP transports.
+
+    Subclass this to implement a custom synchronous transport. At minimum you
+    must override `handle_request`.
+    """
+
     def __enter__(self: T) -> T:
         return self
 
@@ -63,6 +70,13 @@ class BaseTransport:
 
 
 class AsyncBaseTransport:
+    """
+    Base class for asynchronous HTTP transports.
+
+    Subclass this to implement a custom asynchronous transport. At minimum you
+    must override `handle_async_request`.
+    """
+
     async def __aenter__(self: A) -> A:
         return self
 
@@ -78,6 +92,12 @@ class AsyncBaseTransport:
         self,
         request: Request,
     ) -> Response:
+        """
+        Send a single HTTP request and return a response.
+
+        This is the async counterpart of `BaseTransport.handle_request`.
+        See that method for full documentation.
+        """
         raise NotImplementedError(
             "The 'handle_async_request' method must be implemented."
         )  # pragma: no cover

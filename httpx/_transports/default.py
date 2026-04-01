@@ -133,6 +133,27 @@ class ResponseStream(SyncByteStream):
 
 
 class HTTPTransport(BaseTransport):
+    """
+    The default synchronous transport, backed by `httpcore`.
+
+    **Parameters:**
+
+    * **verify** - SSL verification setting. `True` (default) to use the
+        default CA bundle, `False` to disable verification, or an
+        `ssl.SSLContext` for custom configuration.
+    * **cert** - *(deprecated)* An SSL certificate for client authentication.
+    * **trust_env** - Whether to honour environment variables for proxy and
+        SSL configuration.
+    * **http1** - Enable or disable HTTP/1.1 support. Defaults to `True`.
+    * **http2** - Enable or disable HTTP/2 support. Defaults to `False`.
+    * **limits** - A `Limits` instance controlling connection pool sizes.
+    * **proxy** - A proxy URL or `Proxy` instance.
+    * **uds** - Path to a Unix Domain Socket to connect through.
+    * **local_address** - Local address to bind connections to.
+    * **retries** - Number of retries for connection failures.
+    * **socket_options** - Socket options to pass to the underlying socket.
+    """
+
     def __init__(
         self,
         verify: ssl.SSLContext | str | bool = True,
@@ -277,6 +298,12 @@ class AsyncResponseStream(AsyncByteStream):
 
 
 class AsyncHTTPTransport(AsyncBaseTransport):
+    """
+    The default asynchronous transport, backed by `httpcore`.
+
+    Accepts the same parameters as `HTTPTransport`.
+    """
+
     def __init__(
         self,
         verify: ssl.SSLContext | str | bool = True,

@@ -29,6 +29,19 @@ __all__ = ["ByteStream"]
 
 
 class ByteStream(AsyncByteStream, SyncByteStream):
+    """
+    A concrete byte stream implementation that wraps an in-memory `bytes` object.
+
+    Can be used both synchronously and asynchronously. Suitable for providing
+    simple request or response bodies.
+
+    **Usage:**
+
+    ```python
+    stream = httpx.ByteStream(b"Hello, world!")
+    ```
+    """
+
     def __init__(self, stream: bytes) -> None:
         self._stream = stream
 
