@@ -59,7 +59,11 @@ class BaseTransport:
         )  # pragma: no cover
 
     def close(self) -> None:
-        pass
+        """
+        Release any network resources held by the transport.
+
+        Called automatically when used as a context manager.
+        """
 
 
 class AsyncBaseTransport:
@@ -78,9 +82,30 @@ class AsyncBaseTransport:
         self,
         request: Request,
     ) -> Response:
+        """
+        Send a single HTTP request and return a response, asynchronously.
+
+        Developers shouldn't typically ever need to call into this API directly,
+        since the AsyncClient class provides all the higher level user-facing API
+        niceties.
+
+        In order to properly release any network resources, the response
+        stream should *either* be consumed immediately, with a call to
+        `response.stream.aread()`, or else the `handle_async_request` call should
+        be followed with a try/finally block to ensuring the stream is
+        always closed.
+
+        Takes a `Request` instance as the only argument.
+
+        Returns a `Response` instance.
+        """
         raise NotImplementedError(
             "The 'handle_async_request' method must be implemented."
         )  # pragma: no cover
 
     async def aclose(self) -> None:
-        pass
+        """
+        Release any network resources held by the transport.
+
+        Called automatically when used as an async context manager.
+        """

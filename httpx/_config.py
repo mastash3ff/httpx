@@ -25,6 +25,19 @@ def create_ssl_context(
     cert: CertTypes | None = None,
     trust_env: bool = True,
 ) -> ssl.SSLContext:
+    """
+    Create an SSL context for use with HTTPX.
+
+    **Parameters:**
+
+    * **verify** - SSL certificates (a.k.a CA bundle) used to verify the identity
+            of requested hosts. Either `True` (default CA bundle), `False`
+            (ignore verification), or an `ssl.SSLContext`.
+    * **cert** - Deprecated. An SSL client certificate to use. Either a path to
+            an SSL client cert file, or a two-tuple of (cert, key) files.
+    * **trust_env** - Inspect environment variables `SSL_CERT_FILE` and
+            `SSL_CERT_DIR` when constructing the default SSL context.
+    """
     import ssl
     import warnings
 
@@ -199,6 +212,21 @@ class Limits:
 
 
 class Proxy:
+    """
+    Configuration for HTTP proxying.
+
+    **Parameters:**
+
+    * **url** - The URL of the proxy service, as a string or `URL` instance.
+            Supported schemes are `http`, `https`, `socks5`, and `socks5h`.
+    * **ssl_context** - An `ssl.SSLContext` to use when connecting to the proxy
+            over HTTPS.
+    * **auth** - A `(username, password)` tuple for proxy authentication.
+            Credentials embedded in the URL are extracted automatically.
+    * **headers** - Additional HTTP headers to send with every request through
+            this proxy.
+    """
+
     def __init__(
         self,
         url: URL | str,
@@ -225,7 +253,10 @@ class Proxy:
 
     @property
     def raw_auth(self) -> tuple[bytes, bytes] | None:
-        # The proxy authentication as raw bytes.
+        """
+        The proxy authentication credentials as a raw `(username, password)`
+        bytes tuple, or `None` if unset.
+        """
         return (
             None
             if self.auth is None
